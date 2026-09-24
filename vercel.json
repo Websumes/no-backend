@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "installCommand": "npm --prefix Websumes/client ci --include=dev",
-  "buildCommand": "npm --prefix Websumes/client run build",
+  "installCommand": "npm install --include=dev",
+  "buildCommand": "npm run build",
   "outputDirectory": "Websumes/client/dist",
   "rewrites": [
     {
