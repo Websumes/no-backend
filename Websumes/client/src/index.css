@@ -1,0 +1,304 @@
+@layer theme, base, clerk, components, utilities;
+@import "tailwindcss";
+
+:root {
+  --ws-blue: #087cc0;
+  --ws-blue-strong: #056ca9;
+  --ws-blue-soft: #e8f4fb;
+  --ws-red: #c30c0c;
+  --ws-red-soft: #fff1f1;
+  --ws-navy: #082d58;
+  --ws-ink: #111827;
+  --ws-muted: #64748b;
+  --ws-border: #dbe4ef;
+  --ws-surface: #ffffff;
+  --ws-canvas: #f7f9fd;
+}
+
+html {
+    scroll-behavior: smooth;
+  }
+@keyframes infinite-scroll-x {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-30%);
+    }
+  }
+  
+  .animate-infinite-scroll-x {
+    animation: infinite-scroll-x 30s linear infinite;
+  }
+  @font-face {
+    font-family: 'sourcesanspro';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url(https://design.penpot.app/fonts/sourcesanspro-regular.woff) format('woff');
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background:
+    linear-gradient(90deg, rgba(8, 124, 192, 0.045) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(8, 124, 192, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, #f8fbff 0%, #f3f7fc 100%);
+  background-size: 48px 48px, 48px 48px, auto;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+@keyframes enterpriseBorderAnim {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes infinite-scroll-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* You can keep other global keyframes if needed, like for the gradient text */
+@keyframes animatedgradient {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+/* Class to use the animation */
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+@keyframes infinite-scroll-x {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.6s cubic-bezier(0.175, 0.885, 0.320, 1.275) forwards;
+}
+
+
+/*
+  This class will be dynamically added to the <body> tag by our ResumePage component.
+  It overrides any potential 'overflow: hidden' which would break the position: sticky effect.
+*/
+
+
+@keyframes animate-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: animate-gradient 4s ease-in-out infinite;
+}
+
+.bg-300\% {
+  background-size: 300% 300%;
+}
+
+@layer base {
+  input:not([class^="cl-"]):not([class*=" cl-"]):not(.ws-auth-input),
+  textarea:not([class^="cl-"]):not([class*=" cl-"]),
+  select:not([class^="cl-"]):not([class*=" cl-"]) {
+    color: #0f172a !important;
+    background-color: #ffffff !important;
+  }
+
+  input:not([class^="cl-"]):not([class*=" cl-"]):not(.ws-auth-input)::placeholder,
+  textarea:not([class^="cl-"]):not([class*=" cl-"])::placeholder {
+    @apply text-slate-400;
+  }
+
+  .dark input:not([class^="cl-"]):not([class*=" cl-"]):not(.ws-auth-input),
+  .dark textarea:not([class^="cl-"]):not([class*=" cl-"]),
+  .dark select:not([class^="cl-"]):not([class*=" cl-"]) {
+    color: #0f172a !important;
+    background-color: #ffffff !important;
+  }
+
+  .dark input:not([class^="cl-"]):not([class*=" cl-"]):not(.ws-auth-input)::placeholder,
+  .dark textarea:not([class^="cl-"]):not([class*=" cl-"])::placeholder {
+    @apply text-slate-500;
+  }
+
+  .dark .bg-white:not(input):not(textarea):not(select),
+  .dark .bg-slate-50:not(input):not(textarea):not(select),
+  .dark .bg-gray-50:not(input):not(textarea):not(select) {
+    background-color: #0f172a !important;
+  }
+
+  .dark .bg-slate-100:not(input):not(textarea):not(select),
+  .dark .bg-gray-100:not(input):not(textarea):not(select) {
+    background-color: #1e293b !important;
+  }
+
+  .dark .text-slate-950,
+  .dark .text-slate-900,
+  .dark .text-slate-800,
+  .dark .text-gray-950,
+  .dark .text-gray-900,
+  .dark .text-gray-800 {
+    color: #f8fafc !important;
+  }
+
+  .dark .text-slate-700,
+  .dark .text-slate-600,
+  .dark .text-gray-700,
+  .dark .text-gray-600 {
+    color: #cbd5e1 !important;
+  }
+
+  .dark .text-slate-500,
+  .dark .text-gray-500 {
+    color: #94a3b8 !important;
+  }
+
+  .dark .border-slate-200,
+  .dark .border-gray-200,
+  .dark .border-slate-300,
+  .dark .border-gray-300 {
+    border-color: #334155 !important;
+  }
+}
+
+@layer components {
+  .ws-auth-input {
+    color: #ffffff !important;
+    background-color: #191919 !important;
+  }
+
+  .ws-auth-input::placeholder {
+    color: #64748b !important;
+  }
+
+  .ws-app-frame {
+    background:
+      linear-gradient(90deg, rgba(8, 124, 192, 0.055) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(8, 124, 192, 0.045) 1px, transparent 1px),
+      linear-gradient(180deg, #f8fbff 0%, #eef5fb 100%);
+    background-size: 44px 44px, 44px 44px, auto;
+  }
+
+  .ws-app-frame-dark {
+    background:
+      linear-gradient(90deg, rgba(8, 124, 192, 0.12) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(195, 12, 12, 0.08) 1px, transparent 1px),
+      linear-gradient(180deg, #020617 0%, #07111f 100%);
+    background-size: 48px 48px, 48px 48px, auto;
+  }
+
+  .ws-surface {
+    border: 1px solid var(--ws-border);
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 0.5rem;
+    box-shadow: 0 16px 44px rgba(15, 23, 42, 0.08);
+  }
+
+  .ws-surface-dark {
+    border-color: rgba(51, 65, 85, 0.9);
+    background: rgba(15, 23, 42, 0.94);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  }
+
+  .ws-btn-primary {
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, var(--ws-blue), var(--ws-blue-strong));
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 10px 26px rgba(8, 124, 192, 0.22);
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  }
+
+  .ws-btn-primary:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 14px 32px rgba(8, 124, 192, 0.26);
+  }
+
+  .ws-btn-primary:active {
+    transform: translateY(1px);
+  }
+
+  .ws-btn-secondary {
+    border-radius: 0.5rem;
+    border: 1px solid var(--ws-border);
+    background: rgba(255, 255, 255, 0.9);
+    color: #334155;
+    font-weight: 700;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .ws-btn-secondary:hover {
+    border-color: rgba(8, 124, 192, 0.35);
+    background: var(--ws-blue-soft);
+    color: var(--ws-navy);
+  }
+
+  .ws-input {
+    border-radius: 0.5rem;
+    border: 1px solid var(--ws-border);
+    background: #ffffff;
+    color: var(--ws-ink);
+    outline: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .ws-input:focus {
+    border-color: rgba(8, 124, 192, 0.65);
+    box-shadow: 0 0 0 3px rgba(8, 124, 192, 0.14);
+  }
+
+  .ws-kicker {
+    color: var(--ws-blue);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}

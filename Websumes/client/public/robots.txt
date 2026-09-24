@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /dashboard
+Disallow: /application/
+Allow: /resume
+Disallow: /settings
+Disallow: /onboarding
+Disallow: /website-generation
+Disallow: /webgen-preview
+Disallow: /report-error
+Disallow: /changelog
+
+Sitemap: https://websumes.com/sitemap.xml
