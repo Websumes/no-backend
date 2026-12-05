@@ -1,6 +1,6 @@
 // Enhanced Use Cases Section with Professional Design
 
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import {
   SparklesIcon,
   DocumentTextIcon,
@@ -105,8 +105,6 @@ const workflowSteps = [
 const FeaturesSection = ({ id }) => {
   const { darkMode } = useDarkMode();
   const activeStep = 0;
-  const workflowRef = useRef(null);
-  const [showWorkflowSteps, setShowWorkflowSteps] = useState(false);
 
   const showUseCaseCards = true;
 
@@ -127,25 +125,6 @@ const FeaturesSection = ({ id }) => {
       transition: { duration: 0.5, ease: 'easeOut' }
     }
   };
-
-  useEffect(() => {
-    const node = workflowRef.current;
-    if (!node || showWorkflowSteps) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (!entry?.isIntersecting) return;
-        setShowWorkflowSteps(true);
-        observer.disconnect();
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(node);
-
-    return () => observer.disconnect();
-  }, [showWorkflowSteps]);
 
   return (
     <section
@@ -172,7 +151,7 @@ const FeaturesSection = ({ id }) => {
         */}
 
         {/* Workflow Visualization */}
-        <div ref={workflowRef} className="mb-20">
+        <div className="mb-20">
           <div className="text-center mb-12">
             <h3 className={`text-3xl sm:text-4xl font-bold mb-4 ${
               darkMode ? 'text-white' : 'text-slate-900'
@@ -199,12 +178,6 @@ const FeaturesSection = ({ id }) => {
                       ? 'bg-slate-900/50 border-slate-700/50'
                       : 'bg-white border-gray-200'
                 }`}
-                style={{
-                  opacity: showWorkflowSteps ? undefined : 0,
-                  transform: showWorkflowSteps ? undefined : 'translateY(24px)',
-                  animation: showWorkflowSteps ? 'workflow-card-in 0.45s ease-out both' : 'none',
-                  animationDelay: showWorkflowSteps ? `${index * 140}ms` : '0ms',
-                }}
               >
                 <div className="flex items-center mb-4">
                   <div className={`flex items-center justify-center w-10 h-10 rounded-full font-bold text-sm mr-3 ${
@@ -249,7 +222,7 @@ const FeaturesSection = ({ id }) => {
         <motion.div
           className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 mb-20"
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
         >
@@ -375,31 +348,6 @@ const FeaturesSection = ({ id }) => {
         */}
       </div>
 
-      {/* Enhanced CSS animations matching hero section */}
-      <style>{`
-        @keyframes animate-gradient {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        .animate-gradient {
-          background-size: 200% 200%;
-          animation: animate-gradient 4s ease-in-out infinite;
-        }
-        .bg-300\\% {
-          background-size: 300% 300%;
-        }
-        @keyframes workflow-card-in {
-          0% {
-            opacity: 0;
-            transform: translateY(24px);
-          }
-          100% {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </section>
   );
 };

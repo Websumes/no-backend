@@ -120,7 +120,7 @@ const GraphSection = ({ id }) => {
                         <motion.div
                             className="flex flex-col items-center space-y-8"
                             variants={stepListVariants}
-                            initial="hidden"
+                            initial={false}
                             whileInView="visible"
                             viewport={{ once: true, amount: 0.15 }}
                         >
@@ -218,4 +218,3 @@ const GraphSection = ({ id }) => {
 };
 
 export default GraphSection;
-

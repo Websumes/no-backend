@@ -8,7 +8,7 @@ const AdSection = ({ darkMode }) => {
             <div className="mx-auto max-w-7xl px-4 md:px-6">
                 <motion.div
                     className="relative flex items-center justify-center"
-                    initial={{ opacity: 0, scale: 0.98 }}
+                    initial={false}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true, amount: 0.6 }}
                     transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -49,4 +49,3 @@ const AdSection = ({ darkMode }) => {
 };
 
 export default AdSection;
-

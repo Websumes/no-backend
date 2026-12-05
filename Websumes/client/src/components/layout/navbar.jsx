@@ -11,7 +11,7 @@ import { trackHeaderNavClick } from "../../analytics";
 export default function Navbar() {
   const { darkMode } = useDarkMode();
   const [isNavbarVisible, setIsNavbarVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollYRef = useRef(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -21,17 +21,17 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      if (isMobileMenuOpen) {
-        setIsMobileMenuOpen(false);
-      }
+      const previousScrollY = lastScrollYRef.current;
+
+      setIsMobileMenuOpen(false);
       setIsNavbarVisible(
-        currentScrollY < 10 || currentScrollY < lastScrollY
+        currentScrollY < 10 || currentScrollY < previousScrollY
       );
-      setLastScrollY(currentScrollY);
+      lastScrollYRef.current = currentScrollY;
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY, isMobileMenuOpen]);
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -444,4 +444,3 @@ const NavLinks = ({ handleNavScroll, darkMode, setIsMobileMenuOpen }) => {
     </>
   );
 };
-
